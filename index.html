@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>แผนผลิต River Acoustics 2027</title>
+<meta name="claude:search" content="Dashboard แผนการผลิตและเป้าขายรายเดือนปี 2027 ของ River Acoustics แสดง timeline สถานะออเดอร์ การผลิต วัน Load, ETD และ ETA เป้าขายแต่ละรุ่นรายเดือน และงบต้นทุน สลับภาษาไทยและอังกฤษได้ แก้ไขได้ทุกช่อง บันทึกอัตโนมัติ มีประวัติการแก้ไขและย้อนกลับได้ Editable production timeline, monthly sales target and stock plan with a Thai and English switch, in blue and white.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#10151d);--ink:light-dark(#14233d,#eaf0f8);--mut:light-dark(#55637a,#a3b0c4);--line:light-dark(#d5dce7,#313c4d);
+--brand:light-dark(#1d54a7,#163f7f);--navy:light-dark(#142b50,#0a1a33);--link:light-dark(#1d54a7,#8dbcf5);
+--field:light-dark(#fff,#1a222e);--soft:light-dark(#f1f5fb,#18202b);--peak:light-dark(#d8f0e8,#17463b);--peakink:light-dark(#00614f,#a6ecd9);
+--bad:light-dark(#b3261e,#ff9c94);--warn:light-dark(#fff0db,#3f2c10);--warnink:light-dark(#8a4300,#ffc98a);
+--s0:light-dark(#84b9f3,#1b64be);--s1:light-dark(#338ced,#338ced);--s2:light-dark(#1b64be,#84b9f3);--s3:light-dark(#0e3d7e,#cce3fd);--prod:light-dark(#cce3fd,#1f4a80);--prodink:light-dark(#0e3d7e,#e3effc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--brand);color:#fff;padding-block:22px}
+header .row{justify-content:space-between}
+h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.2;font-weight:700}
+header p{margin:2px 0 0;color:#dbe7f8}
+h2{margin:0;font-size:26px;line-height:1.3}
+h3{margin:0;font-size:18px}
+section{padding-block:36px 8px}
+section>.w>p{margin:4px 0 14px;color:var(--mut);max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.sp{justify-content:space-between}
+button,select,input,.btn{font:inherit;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:6px;min-height:44px;padding:6px 12px}
+button,.btn{cursor:pointer;font-weight:500;display:inline-flex;align-items:center}
+button:hover,.btn:hover{border-color:var(--link)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid light-dark(#f28a1c,#ffb35c);outline-offset:1px}
+button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+header button{background:transparent;color:#fff;border-color:#8fb2e2}
+header button[aria-pressed=true]{background:#fff;color:#14233d;border-color:#fff}
+.main{background:var(--brand);color:#fff;border-color:var(--brand)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.kpi{background:var(--navy);color:#fff}
+.kpi .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:18px}
+.kpi b{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.25;font-weight:700}
+.kpi span,.kpi small{display:block;color:#c5d4ea;font-size:14px}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;gap:8px;align-items:center;padding-block:6px;flex-wrap:nowrap;overflow-x:auto}
+.bar a{color:var(--link);padding:8px 6px;white-space:nowrap;text-decoration:none;font-weight:500;flex:none}
+.bar a:hover{text-decoration:underline}.bar button{flex:none}
+#sync{margin-left:auto;font-size:14px;color:var(--mut);flex:none;white-space:nowrap}#sync.err{color:var(--bad);font-weight:600}
+.note{background:var(--warn);color:var(--warnink);padding:10px 14px;border-radius:6px;margin-block:12px;font-size:15px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;position:relative}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-block:10px}
+.key i{display:inline-block;width:18px;height:9px;border-radius:2px;margin-right:6px}
+/* gantt */
+.g{min-width:1000px;position:relative}.g.zoom{min-width:2300px}
+.gr{display:grid;grid-template-columns:104px minmax(0,1fr);border-top:1px solid var(--line)}
+.gr:first-child{border:0}
+.gn{position:sticky;left:0;z-index:5;background:var(--bg);padding:8px 10px;border-right:1px solid var(--line);font-weight:600}
+.gn small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.gt{position:relative}
+.gt .m{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-size:13px;color:var(--mut);padding:6px 0 0 5px;white-space:nowrap}
+.gt .now{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);z-index:1}
+.gt .now b{position:absolute;left:5px;top:6px;font-size:13px;color:var(--bad);white-space:nowrap;background:var(--bg);padding:0 3px;line-height:1.5}
+.lot{position:absolute;height:34px;min-height:0;min-width:38px;padding:0;border:0;background:none;display:block;text-align:left;border-radius:3px;font-size:13px;z-index:2}
+.lot span{display:flex;gap:2px;height:8px;margin-top:3px}.lot span i{height:8px;min-width:3px}
+.st{font-style:normal;font-weight:600;font-size:13px;line-height:19px;height:21px;padding:0 5px;border-radius:4px;border:1px solid transparent;display:inline-block;white-space:nowrap}
+.st0{border:1px dashed var(--mut);background:var(--bg)}.st1{border-color:var(--link);background:var(--bg);color:var(--link)}.st2{background:var(--prod);color:var(--prodink)}
+.st3,.st4,.st5{background:var(--brand);color:#fff}.st6{background:var(--peak);color:var(--peakink)}
+.lot.late .st{outline:2px solid var(--bad);outline-offset:0}.lot:hover .st{text-decoration:underline}
+.key .st{margin-right:6px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;font-weight:600;background:var(--soft)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:2;font-weight:600;padding-left:12px}
+thead th:first-child,tfoot tr:first-child td{background:var(--soft)}
+tfoot td{font-weight:600}
+td input,td select{width:100%;min-height:38px;padding:4px 6px}
+td input{text-align:right}td input.l{text-align:left}
+#grid td input{min-width:62px;border-color:transparent;background:transparent}
+#grid td input:hover,#grid td input:focus{border-color:var(--link);background:var(--field)}
+#grid td.peak{background:var(--peak)}#grid td.peak input{color:var(--peakink);font-weight:700}
+#grid td.ed input{text-decoration:underline 2px var(--link);text-underline-offset:4px}
+#lots td:nth-child(8){text-align:left;min-width:150px}#lots tr.all td{background:var(--soft);font-weight:600}#lots input[type=date]{width:146px}
+#lots .late{color:var(--bad);font-weight:600}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,1.2vw,16px);height:210px;margin-block:12px 18px;border-bottom:1px solid var(--line)}
+.chart div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;height:100%}
+.chart i{display:block;width:100%;max-width:44px;background:var(--s1);border-radius:4px 4px 0 0}
+.chart div.max i{background:var(--s3)}.chart b{font-size:14px;white-space:nowrap}
+.ax{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,1.2vw,16px);text-align:center;font-size:13px;color:var(--mut);margin-top:-14px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px}
+.log{list-style:none;margin:10px 0;padding:0;max-height:460px;overflow-y:auto;border-top:1px solid var(--line)}
+.log li{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 2px}
+.log small{display:block;color:var(--mut);font-size:13px}.log span{overflow-wrap:anywhere}.log button{flex:none}
+dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 16px}dt{font-weight:600;color:var(--link)}dd{margin:0}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(560px,94vw);padding:20px;max-height:92vh}
+dialog::backdrop{background:#0a1a3399}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:14px}
+label{font-size:14px;color:var(--mut);display:block}label input,label select{display:block;width:100%;color:var(--ink);font-size:16px;margin-top:2px}
+.full{grid-column:1/-1}
+#tip{position:fixed;z-index:99;pointer-events:none;background:var(--navy);color:#fff;padding:8px 11px;border-radius:6px;font-size:14px;white-space:pre-line;max-width:280px;border:1px solid #5b7296}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:98;background:var(--navy);color:#fff;border:1px solid #5b7296;border-radius:6px;padding:10px 16px;max-width:92vw}
+#title{background:transparent;border:1px solid transparent;color:#fff;font:inherit;padding:0 4px;margin-left:-5px;width:100%;min-height:0}#title:hover{border-color:#8fb2e2}
+footer{padding-block:28px 40px;color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:800px){.kpi .w{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}}
+@media(max-width:600px){.gr{grid-template-columns:84px minmax(0,1fr)}.gn{padding:8px 6px;font-size:14px}.chart b{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="w row">
+  <div style="flex:1 1 420px"><h1><input id="title" aria-label="ชื่อแผน" data-ena="Plan name" data-g="cfg" data-k="title" data-t="text" data-l="ชื่อแผน" data-enl="Plan name"></h1><p data-en="River Acoustics, AT Pro Group. Production timeline and monthly sales targets, Jan - Dec 2027">River Acoustics, AT Pro Group. Timeline การผลิตและเป้าขายรายเดือน ม.ค. - ธ.ค. 2027</p></div>
+  <div><div style="font-size:14px;margin-bottom:4px" data-en="Growth target in use">เป้าเติบโตที่ใช้</div><div class="seg" id="scn"></div></div>
+  <div><div style="font-size:14px;margin-bottom:4px">ภาษา / Language</div><div class="seg"><button data-lang="th">ไทย</button><button data-lang="en">English</button></div></div>
+</div></header>
+<div class="kpi"><div class="w" id="kpi"></div></div>
+<nav class="bar"><div class="w">
+  <a href="#timeline">Timeline</a><a href="#lot-list" data-en="Production">งานผลิต</a><a href="#targets" data-en="Sales targets">เป้าขาย</a><a href="#models" data-en="Models">รุ่นสินค้า</a><a href="#history" data-en="History">ประวัติ</a>
+  <button id="undo" disabled data-en="Undo">เลิกทำ</button><button id="redo" disabled data-en="Redo">ทำซ้ำ</button><span id="sync" role="status" data-en="Loading data">กำลังโหลดข้อมูล</span>
+</div></nav>
+<main>
+<section id="timeline"><div class="w">
+  <div class="row sp"><h2 data-en="Production timeline">Timeline การผลิต</h2><div class="seg"><button data-z="0" aria-pressed="true" data-en="Full year">ทั้งปี</button><button data-z="1" aria-pressed="false" data-en="Zoom in">ขยาย</button></div></div>
+  <p data-en="The number is the quantity to produce for that sales month, and its colour is the status. A bar appears once dates are set, from production finish to ETA. Select a batch to edit it.">ตัวเลขคือจำนวนที่ต้องผลิตของเดือนขายนั้น สีบอกสถานะ เมื่อใส่วันที่แล้วจะมีแท่งยาวตั้งแต่ผลิตเสร็จถึง ETA กดที่ล็อตเพื่อแก้ไข</p>
+  <div class="key" id="key"></div>
+  <div class="scroll"><div class="g" id="gantt"></div></div>
+  <div class="note" id="nodate"></div>
+</div></section>
+
+<section id="lot-list"><div class="w">
+  <h2 data-en="Monthly production">งานผลิตรายเดือน</h2><p data-en="Pick a sales month, then set the status and dates. The All models row fills every model at once.">เลือกเดือนที่ขาย แล้วใส่สถานะและวันที่ แถว ทุกรุ่น ใช้ใส่ค่าเดียวกันให้ทุกรุ่นในครั้งเดียว</p>
+  <div class="row sp" style="margin-bottom:10px"><div class="seg" id="months"></div></div>
+  <div class="scroll"><table id="lots"></table></div>
+</div></section>
+
+<section id="targets"><div class="w">
+  <h2 data-en="Monthly sales targets">เป้าขายรายเดือน</h2><p data-en="Every number is editable, and you can paste a block of cells from Excel. Green marks a model’s peak month. Underlined values differ from the plan file.">แก้ตัวเลขได้ทุกช่อง หรือคัดลอกหลายช่องจาก Excel มาวางได้ พื้นเขียวคือเดือนที่ขายสูงสุดของรุ่น ขีดเส้นใต้คือค่าที่แก้ต่างจากไฟล์แผน</p>
+  <h3 data-en="Cost budget at target sales (million baht)">งบต้นทุนตามเป้าขาย (ล้านบาท)</h3>
+  <div class="chart" id="chart"></div><div class="ax" id="ax"></div>
+  <div class="row" style="margin-bottom:10px"><select id="sp" aria-label="รุ่นที่ต้องการปรับ" data-ena="Model to adjust"></select><span data-en="Adjust full year by">ปรับทั้งปี</span><input id="pc" inputmode="decimal" placeholder="เช่น 5 หรือ -10" data-enp="e.g. 5 or -10" aria-label="เปอร์เซ็นต์" data-ena="Percent" style="width:140px"><span>%</span><button id="doPc" data-en="Apply">ปรับเป้า</button><button id="toPdf" data-en="Reset to plan file">คืนค่าตามไฟล์แผน</button></div>
+  <div class="scroll"><table id="grid"></table></div>
+  <div class="note" id="noprice"></div>
+</div></section>
+
+<section id="models"><div class="w">
+  <div class="row sp"><h2 data-en="Models">รุ่นสินค้า</h2><button id="addP" data-en="Add model">เพิ่มรุ่น</button></div>
+  <p data-en="Opening stock is deducted from the quantity to produce, starting with the first month.">สต็อกยกมาจะถูกหักจากจำนวนที่ต้องผลิต เริ่มจากเดือนแรก</p>
+  <div class="scroll"><table id="cfg"></table></div>
+</div></section>
+
+<section id="history"><div class="w two">
+  <div><h2 data-en="Change history">ประวัติการแก้ไข</h2><p style="color:var(--mut);margin:4px 0" data-en="Every edit is saved automatically. Revert puts back the values from before that edit.">ทุกการแก้ไขถูกบันทึกอัตโนมัติ กดย้อนกลับเพื่อคืนค่าก่อนแก้ของรายการนั้น</p>
+    <input id="q" placeholder="ค้นหา เช่น G15" data-enp="Search, e.g. G15" aria-label="ค้นหาประวัติ" data-ena="Search history" style="width:100%"><ul class="log" id="log"></ul></div>
+  <div><h2 data-en="Saved versions">เวอร์ชันที่บันทึกไว้</h2><p style="color:var(--mut);margin:4px 0" data-en="Keep a copy of the whole plan before a big change, and restore it later.">เก็บแผนทั้งชุดไว้ก่อนแก้ครั้งใหญ่ แล้วเรียกคืนได้</p>
+    <div class="row" style="flex-wrap:nowrap"><input id="vn" placeholder="ชื่อเวอร์ชัน" data-enp="Version name" aria-label="ชื่อเวอร์ชัน" data-ena="Version name" style="flex:1"><button class="main" id="saveV" style="flex:none" data-en="Save version">บันทึกเวอร์ชัน</button></div>
+    <ul class="log" id="vers"></ul>
+    <h3 style="margin-top:22px" data-en="Files">ไฟล์</h3><div class="row" style="margin-top:8px"><button id="csv" data-en="Export to Excel (CSV)">ส่งออก Excel (CSV)</button><button id="json" data-en="Back up data">สำรองข้อมูล</button><label class="btn" style="color:inherit;font-size:16px" tabindex="0"><span data-en="Import backup">นำเข้าไฟล์สำรอง</span><input id="imp" type="file" accept=".json" hidden></label></div></div>
+</div></section>
+
+<section><div class="w"><h2 data-en="Where the numbers come from">ที่มาของตัวเลข</h2><dl>
+<dt data-en="Sales quantity">จำนวนขาย</dt><dd data-en="Quantity to have ready for sale before deducting existing stock. G12 and G15 are counted in sets, the other 7 models in pieces.">จำนวนที่ต้องเตรียมขายก่อนหักสต็อกเดิม G12 และ G15 นับเป็นชุด อีก 7 รุ่นนับเป็นใบ</dd>
+<dt>ULTRA 1860</dt><dd data-en="ULTRA60 / ULTRA80 pieces per set: SET 4 = 4 / 1, SET 4x2 = 4 / 2, SET 2 = 2 / 1. ULTRA60 costs 3,500 baht per pair.">จำนวน ULTRA60 / ULTRA80 ต่อชุด: SET 4 = 4 / 1, SET 4x2 = 4 / 2, SET 2 = 2 / 1 โดย ULTRA60 คู่ละ 3,500 บาท</dd>
+<dt data-en="Calculation basis">ฐานคำนวณ</dt><dd data-en="Jan-Nov 2026 sales, with Dec estimated from Nov, seasonally adjusted to G15 and compensated for low months. PRO12 for Jan-Jul uses PRO10 plus 5%, rounded up.">ยอด Jan-Nov 2026 และประมาณ Dec จาก Nov ปรับฤดูกาลตาม G15 และชดเชยเดือนยอดต่ำ PRO12 ช่วง Jan-Jul ใช้ PRO10 บวก 5% แล้วปัดขึ้น</dd>
+<dt>CORE210</dt><dd data-en="Peak month fixed at 40 pieces. Other months follow the sales pattern of 13 River models, rounded down.">ยึดเดือนสูงสุด 40 ใบ เดือนอื่นปรับตามสัดส่วนยอดขายของ River 13 รุ่นแล้วปัดลง</dd>
+<dt>ULTRA80</dt><dd data-en="Based only on the set ratio. Separate ULTRA18 sales are not included.">ใช้เฉพาะสัดส่วนจากชุด ไม่รวมยอดขายแยกของ ULTRA18</dd></dl></div></section>
+</main>
+<footer><div class="w" data-en="Based on the 2027 stock plan file for 9 models, dated 18 Dec 2026">อ้างอิงไฟล์แผนสต็อก 9 รุ่น ปี 2027 แผน ณ 18 Dec 2026</div></footer>
+<dialog id="dlg" aria-label="แก้ไขล็อต" data-ena="Edit batch"></dialog><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const MT=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],R=[...Array(12).keys()];
+const IDS=['G12','G15','PRO10','PRO12','PRO15','PRO18','ULTRA60','ULTRA80','CORE210'],PRICE=[6500,7400,3100,3600,4100,9350,1750,'',8600];
+const SC={s10:'+10%',s125:'+12.5%',s15:'+15%'},ST=['ยังไม่ออเดอร์','ออเดอร์แล้ว','กำลังผลิต','ผลิตเสร็จแล้ว','Load แล้ว','ออกเดินทางแล้ว','ถึงแล้ว'],SE=['Not ordered','Ordered','In production','Production finished','Loaded','Departed','Arrived'],
+// กำหนดวันที่ 4 จุด; สถานะที่ต้องถึงเมื่อเลยวันนั้น = ลำดับ + 3
+DK=['fin','load','etd','eta'],DT=['กำหนดผลิตเสร็จ','กำหนด Load','กำหนด ETD','กำหนด ETA'],DE=['Production finish','Load date','ETD','ETA'];
+// ภาษา: ข้อมูลชุดเดียวกัน เปลี่ยนเฉพาะข้อความบนหน้า
+let lang='th',M=MT,STAGE=ST,DN=DT;const L=(th,en)=>lang==='en'?en:th;
+// จำนวนตามไฟล์แผน: แถว = เดือน, คอลัมน์ = IDS
+const rows=t=>t.trim().split('\n').map(r=>r.trim().split(' ').map(Number));
+const PDF={s10:rows(`128 339 82 87 281 28 82 29 28
+138 262 115 121 126 29 140 49 24
+126 299 64 68 161 22 316 112 28
+68 234 84 89 98 19 66 24 19
+80 148 37 39 63 7 42 15 12
+54 131 28 30 49 15 34 12 9
+109 208 56 59 171 28 136 54 19
+110 203 124 59 139 21 72 26 20
+150 289 96 97 245 33 256 93 33
+119 268 92 94 136 38 106 41 26
+177 472 114 101 391 39 114 40 40
+176 469 113 100 388 39 112 40 39`),s125:rows(`130 347 84 89 287 29 84 30 28
+141 268 117 123 129 30 142 50 24
+129 306 66 70 165 23 322 114 28
+69 239 86 91 101 20 68 24 19
+81 151 38 40 64 7 44 16 12
+56 134 28 30 50 15 34 12 9
+112 212 57 60 175 29 138 56 19
+113 207 126 60 142 21 74 26 20
+153 295 99 99 250 34 262 95 33
+121 274 94 96 139 39 108 42 26
+182 483 116 103 400 40 116 41 40
+180 480 116 102 397 40 114 41 39`),s15:rows(`133 355 86 91 294 29 86 30 28
+144 274 120 126 132 30 146 51 24
+131 312 67 71 168 23 330 117 28
+71 244 88 93 103 20 70 25 19
+83 155 38 40 66 7 44 16 12
+57 137 29 31 51 15 34 12 9
+114 217 59 62 179 29 142 57 19
+115 212 129 61 145 22 74 27 20
+157 302 101 102 256 35 268 97 33
+124 280 96 98 142 40 112 43 26
+186 494 119 105 409 41 118 42 40
+184 490 118 104 406 40 118 42 39`)};
+const GROUPS=['cfg','lot','s10','s125','s15'];
+// ค่าที่แก้เท่านั้นที่ถูกเก็บ: base = ที่เก็บแล้ว, pend = กำลังบันทึก; null = ใช้ค่าตามไฟล์แผน
+let base={},pend=[],log=[],vers=[],ready=false,db=null,dl=null,mon=0,zoom=0,cur=null,undoS=[],redoS=[],arm=null,known={};
+const raw=(g,k)=>{for(let i=pend.length;i--;){const c=pend[i];if(c[0]===g&&c[1]===k)return c[3]}return base[g]?.[k]??null};
+const get=(g,k,d)=>raw(g,k)??d;
+const num=(v,d=0)=>{const n=Number(v);return Number.isFinite(n)&&n>=0?n:d};
+const f=n=>Math.round(n).toLocaleString('en-US');
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5},iso=d=>new Date(d*864e5).toISOString().slice(0,10);
+const now=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const dt=d=>{const x=new Date(d*864e5);return`${x.getUTCDate()} ${M[x.getUTCMonth()]} ${x.getUTCFullYear()}`};
+const allKeys=g=>new Set([...Object.keys(base[g]||{}),...pend.filter(c=>c[0]===g).map(c=>c[1])]);
+
+function calc(){
+  const s=SC[get('cfg','scn','s10')]?get('cfg','scn','s10'):'s10';
+  const extra=[...allKeys('cfg')].filter(k=>/^p\.x\w+\.name$/.test(k)&&raw('cfg',k)!=null).map(k=>k.split('.')[1]).sort();
+  const T=now(),P=[...IDS,...extra].filter(id=>!get('cfg',`p.${id}.del`,false)).map(id=>{
+    const i=IDS.indexOf(id),c=(k,d)=>get('cfg',`p.${id}.${k}`,d),pr=c('price',i<0?'':PRICE[i]);
+    const p={id,name:c('name',id),unit:c('unit',i<0?L('ใบ','pcs'):i<2?L('ชุด','sets'):L('ใบ','pcs')),price:pr===''?'':num(pr),stock:num(c('stock',0))};
+    let left=p.stock;
+    p.q=R.map(m=>num(get(s,id+'.'+m,i<0?0:PDF[s][m][i])));p.pdf=R.map(m=>i<0?0:PDF[s][m][i]);
+    p.tot=p.q.reduce((a,b)=>a+b,0);p.max=Math.max(...p.q);
+    p.lots=R.map(m=>{const lg=(k,d)=>get('lot',`${id}.${m}.${k}`,d),use=Math.min(left,p.q[m]);left-=use;
+      const d=DK.map(k=>{const v=lg(k,'');return/^\d{4}-\d\d-\d\d$/.test(v)?day(v):null}),set=d.filter(x=>x!==null),st=Math.min(6,num(lg('step',0))),make=p.q[m]-use;
+      let miss=-1;d.forEach((x,i)=>{if(x!==null&&x<T&&st<i+3)miss=i});
+      const order=set.some((x,i)=>i&&x<set[i-1]),slow=d[3]!==null&&d[3]>=Date.UTC(2027,m+1,1)/864e5;
+      return{p,m,make,d,set,st,miss,order,slow,late:make>0&&miss>=0,note:lg('note','')}});
+    return p});
+  const bud=R.map(m=>P.reduce((a,p)=>a+p.q[m]*(p.price||0),0));
+  return{s,P,T,bud,tot:bud.reduce((a,b)=>a+b,0),make:P.reduce((a,p)=>a+p.lots.reduce((x,l)=>x+l.make,0)*(p.price||0),0)};
+}
+const stN=i=>STAGE[i],dv=x=>x===null?'':iso(x);
+const warn=l=>!l.make?'':l.miss>=0?`${L('เลย','Past')} ${DN[l.miss]}`:l.order?L('ลำดับวันที่ไม่ถูกต้อง','Dates out of order'):l.slow?L('ETA หลังเดือนขาย','ETA after sales month'):'';
+const inp=(g,k,t,l,v,x='')=>`<input id="i-${esc(g+'-'+k)}" data-g="${g}" data-k="${esc(k)}" data-t="${t}" data-l="${esc(l)}" aria-label="${esc(l)}" value="${esc(v)}" ${t==='date'?'type="date"':t==='text'?'':'inputmode="numeric"'} ${x}>`;
+const stSel=(S,l)=>`<select id="s-${esc(l.p.id)}-${l.m}" data-g="lot" data-k="${esc(l.p.id)}.${l.m}.step" data-t="int" data-l="${L('สถานะ','Status')} ${esc(l.p.name)} ${M[l.m]}" aria-label="${L('สถานะ','Status')} ${esc(l.p.name)} ${M[l.m]}" data-v="${l.st}">${STAGE.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>`;
+
+// อัปเดต DOM เท่าที่เปลี่ยน เพื่อไม่ให้ช่องที่กำลังพิมพ์หาย
+function morph(a,b){
+  const x=[...a.childNodes],y=[...b.childNodes];
+  y.forEach((n,i)=>{const o=x[i];
+    if(!o)a.append(n);else if(o.nodeName!==n.nodeName||(o.id||'')!==(n.id||''))o.replaceWith(n);
+    else if(o.nodeType===3){if(o.data!==n.data)o.data=n.data}
+    else{for(const t of[...o.attributes])if(!n.hasAttribute(t.name))o.removeAttribute(t.name);
+      for(const t of n.attributes)if(o.getAttribute(t.name)!==t.value)o.setAttribute(t.name,t.value);
+      morph(o,n);if(o.nodeName==='INPUT'&&o!==document.activeElement)o.value=n.getAttribute('value')??''}});
+  x.slice(y.length).forEach(n=>n.remove());
+}
+function put(id,h){const e=$(id),t=document.createElement(e.nodeName);t.innerHTML=h;morph(e,t);e.querySelectorAll('select[data-v]').forEach(s=>s.value=s.dataset.v)}
+
+function render(){
+  const S=calc(),{P}=S;
+  const ti=$('title');if(ti!==document.activeElement)ti.value=get('cfg','title',L('แผนผลิต 9 รุ่น ปี 2027','2027 production plan, 9 models'));ti.setAttribute('value',ti.value);
+  put('scn',Object.entries(SC).map(([k,n])=>`<button data-scn="${k}" aria-pressed="${k===S.s}">${n}</button>`).join(''));
+  const mx=S.bud.indexOf(Math.max(...S.bud)),lots=P.flatMap(p=>p.lots).filter(l=>l.make>0),late=lots.filter(l=>l.late).length,units={};
+  P.forEach(p=>units[p.unit]=(units[p.unit]||0)+p.tot);
+  const np=P.filter(p=>p.price===''&&p.tot);
+  put('kpi',`<div><span>${L('งบต้นทุนทั้งปี (บาท)','Full-year cost budget (baht)')}</span><b>${f(S.tot)}</b><small>${S.make!==S.tot?L('หลังหักสต็อก ','After stock: ')+f(S.make):np.length?L('ยังไม่รวม ','Excludes ')+esc(np.map(p=>p.name).join(', ')):L('ครบทุกรุ่น','All models included')}</small></div>
+  <div><span>${L('เดือนที่ใช้งบสูงสุด','Highest-budget month')}</span><b>${M[mx]} ${f(S.bud[mx])}</b><small>${S.tot?Math.round(S.bud[mx]/S.tot*100):0}% ${L('ของทั้งปี','of the year')}</small></div>
+  <div><span>${L('เป้าขายทั้งปี','Full-year sales target')}</span><b>${Object.entries(units).map(([u,n])=>`<span style="display:inline;font:inherit;color:inherit;white-space:nowrap">${f(n)} ${esc(u)}</span>`).join(' / ')}</b><small>${P.length} ${L('รุ่น','models')}</small></div>
+  <div><span>${L('ล็อตที่เลยกำหนด ณ','Batches overdue,')} ${dt(S.T)}</span><b>${late} ${L('จาก','of')} ${lots.length}${L(' ล็อต','')}</b><small>${STAGE[1]} ${lots.filter(l=>l.st===1).length}, ${STAGE[2]} ${lots.filter(l=>l.st===2).length}, ${STAGE[6]} ${lots.filter(l=>l.st===6).length}</small></div>`);
+  // timeline
+  put('key',[0,1,2].map(i=>`<span><em class="st st${i}">00</em>${STAGE[i]}</span>`).join('')+`<span><em class="st st3">00</em>${L('ผลิตเสร็จ / Load / ออกเดินทาง','Finished / loaded / departed')}</span><span><em class="st st6">00</em>${STAGE[6]}</span>`+[L('รอ Load','Finish to load'),L('Load ถึง ETD','Load to ETD'),L('ETD ถึง ETA','ETD to ETA')].map((n,i)=>`<span><i style="background:var(--s${i+(i>1)})"></i>${n}</span>`).join('')+`<span style="color:var(--bad);font-weight:600">! ${L('ต้องตรวจสอบ','Needs attention')}</span>`);
+  const nd=lots.filter(l=>!l.set.length).length;$('nodate').hidden=!nd;$('nodate').textContent=L(`ยังไม่ได้ใส่วันที่ ${nd} ล็อต ล็อตเหล่านี้วางไว้ที่ต้นเดือนขายก่อน เพราะไฟล์แผนสต็อกไม่มีวันผลิตและวันส่ง`,`${nd} batches have no dates yet. They sit at the start of their sales month for now, because the stock plan file has no production or shipping dates.`);
+  const y0=new Date(Math.min(Date.UTC(2027,0,1)/864e5,S.T,...lots.flatMap(l=>l.set))*864e5),a=Date.UTC(y0.getUTCFullYear(),y0.getUTCMonth(),1)/864e5,z=Math.max(Date.UTC(2028,0,1)/864e5,...lots.flatMap(l=>l.set.map(x=>x+20))),X=d=>((d-a)/(z-a)*100).toFixed(3);
+  let ms=[];for(let d=new Date(a*864e5);d/864e5<z;d.setUTCMonth(d.getUTCMonth()+1))ms.push([d/864e5,M[d.getUTCMonth()]+(d.getUTCMonth()===0||d/864e5===a?" '"+String(d.getUTCFullYear()).slice(2):'')]);
+  const lines=ms.map(([d])=>`<span class="m" style="left:${X(d)}%"></span>`).join(''),in_=S.T>=a&&S.T<z;
+  $('gantt').classList.toggle('zoom',!!zoom);
+  put('gantt',`<div class="gr"><div class="gn">${L('รุ่น','Model')}</div><div class="gt" style="height:${in_?54:34}px">${ms.map(([d,n])=>`<span class="m" style="left:${X(d)}%">${n}</span>`).join('')}${in_?`<span class="now" style="left:${X(S.T)}%;top:28px"><b style="top:1px">${L('วันนี้','Today')}</b></span>`:''}</div></div>`+P.map(p=>{
+    const end=[],w0=(z-a)*42/(zoom?2150:880),bars=p.lots.filter(l=>l.make>0).map(l=>({l,x:l.set.length?Math.min(...l.set):Date.UTC(2027,l.m,1)/864e5,e:l.set.length?Math.max(...l.set):0})).sort((u,v)=>u.x-v.x).map(({l,x,e})=>{const len=Math.max(e-x,0),wn=warn(l);let n=end.findIndex(q=>q<=x);if(n<0)n=end.length;end[n]=x+Math.max(len+2,w0);
+      let pv=null;const seg=l.order?'<i style="flex:1;background:var(--bad)"></i>':l.d.map((d,i)=>{if(d===null)return'';const g=pv===null?'':`<i style="flex:${d-pv} 0 0;background:var(--s${i===3?3:i-1})"></i>`;pv=d;return g}).join('');
+      const nm=`${p.name} ${L('ล็อต '+M[l.m],M[l.m]+' batch')}, ${f(l.make)} ${p.unit}`;
+      return`<button class="lot ${wn?'late':''}" data-lot="${esc(p.id)}|${l.m}" style="left:${X(x)}%;width:${(len/(z-a)*100).toFixed(3)}%;top:${n*38+7}px" data-tip="${esc(`${nm}\n${stN(l.st)}\n${l.d.map((d,i)=>`${DN[i]}: ${d===null?'-':dt(d)}`).join('\n')}${wn?`\n! ${wn}`:''}`)}" aria-label="${esc(`${nm}, ${stN(l.st)}${wn?', '+wn:''}`)}"><em class="st st${l.st}">${wn?'! ':l.st===6?'✓ ':''}${f(l.make)}</em>${l.set.length?`<span>${seg||'<i style="width:8px;background:var(--s3)"></i>'}</span>`:''}</button>`}).join('');
+    return`<div class="gr"><div class="gn">${esc(p.name)}<small>${f(p.lots.reduce((x,l)=>x+l.make,0))} ${esc(p.unit)}</small></div><div class="gt" style="height:${Math.max(56,end.length*38+10)}px">${lines}${in_?`<span class="now" style="left:${X(S.T)}%"></span>`:''}${bars}</div></div>`}).join(''));
+  // lots
+  put('months',M.map((n,i)=>`<button data-mon="${i}" aria-pressed="${i===mon}">${n}</button>`).join(''));
+  const allD=L('ทุกรุ่น ','All models ')+M[mon];
+  put('lots',`<thead><tr>${[...L(['รุ่น','ต้องผลิต','สถานะ'],['Model','To produce','Status']),...DN,L('ตรวจสอบ','Check'),L('หมายเหตุ','Note')].map((h,i)=>`<th ${i>1?'style="text-align:left"':''}>${h}</th>`).join('')}</tr></thead><tbody><tr class="all"><td>${L('ทุกรุ่น','All models')}</td><td></td><td><select id="bulk" data-all="step" data-v="" aria-label="${L('สถานะ ','Status ')}${allD}"><option value="">${L('เลือกสถานะ','Set status')}</option>${STAGE.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></td>${DK.map((k,i)=>`<td><input type="date" id="all-${k}" data-all="${k}" value="" aria-label="${DN[i]} ${allD}"></td>`).join('')}<td></td><td></td></tr>`+P.map(p=>{const l=p.lots[mon],k=`${p.id}.${mon}.`,n=`${p.name} ${M[mon]}`,wn=warn(l);
+    return`<tr><td>${esc(p.name)}</td><td>${l.make?f(l.make)+' '+esc(p.unit):p.q[mon]?L('ใช้สต็อก','From stock'):'0'}</td><td style="min-width:170px">${stSel(S,l)}</td>${DK.map((c,i)=>`<td>${inp('lot',k+c,'date',DN[i]+' '+n,dv(l.d[i]))}</td>`).join('')}<td class="${wn?'late':''}">${wn?'! '+wn:''}</td><td>${inp('lot',k+'note','text',L('หมายเหตุ ','Note ')+n,l.note,'class="l" style="width:190px"')}</td></tr>`}).join('')+'</tbody>');
+  // targets
+  const top=Math.max(...S.bud,1);
+  put('chart',S.bud.map((b,m)=>`<div class="${m===mx?'max':''}" tabindex="0" data-tip="${M[m]} 2027\n${f(b)} ${L('บาท','baht')}">${m===mx?`<b>${(b/1e6).toFixed(2)}</b>`:''}<i style="height:${(b/top*84).toFixed(1)}%"></i></div>`).join(''));put('ax',M.map(n=>`<span>${n}</span>`).join(''));
+  put('grid',`<thead><tr><th>${L('เดือน','Month')}</th>${P.map(p=>`<th>${esc(p.name)}</th>`).join('')}<th>${L('งบ (บาท)','Budget (baht)')}</th></tr></thead><tbody>`+R.map(m=>`<tr><td>${M[m]}</td>${P.map((p,c)=>`<td class="${p.q[m]&&p.q[m]===p.max?'peak ':''}${p.q[m]!==p.pdf[m]?'ed':''}" ${p.q[m]!==p.pdf[m]?`data-tip="${L('ไฟล์แผน','Plan file')} ${f(p.pdf[m])}"`:''}>${inp(S.s,p.id+'.'+m,'int',`${L('เป้าขาย','Target')} ${p.name} ${M[m]} (${SC[S.s]})`,p.q[m],`data-r="${m}" data-c="${c}"`)}</td>`).join('')}<td>${f(S.bud[m])}</td></tr>`).join('')+`</tbody><tfoot><tr><td>${L('รวมปี','Year total')}</td>${P.map(p=>`<td>${f(p.tot)}</td>`).join('')}<td>${f(S.tot)}</td></tr><tr><td>${L('บาท/หน่วย','Baht/unit')}</td>${P.map(p=>`<td>${p.price===''?L('รอราคา','No price'):f(p.price)}</td>`).join('')}<td></td></tr><tr><td>${L('งบทั้งปี','Year budget')}</td>${P.map(p=>`<td>${p.price===''?L('รอราคา','No price'):f(p.price*p.tot)}</td>`).join('')}<td>${f(S.tot)}</td></tr></tfoot>`);
+  $('noprice').hidden=!np.length;$('noprice').textContent=L('งบยังไม่รวม ','The budget excludes ')+np.map(p=>`${p.name} ${f(p.tot)} ${p.unit}`).join(', ')+L(' เพราะยังไม่มีราคา ใส่ราคาในตารางรุ่นด้านล่าง แล้วงบจะรวมให้เอง',' because it has no price yet. Enter one in the models table below and the budget will include it.');
+  const sp=$('sp').value;put('sp',`<option value="">${L('ทุกรุ่น','All models')}</option>`+P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''));$('sp').value=P.some(p=>p.id===sp)?sp:'';
+  put('cfg',`<thead><tr>${L(['รุ่น','หน่วย','บาท/หน่วย','สต็อกยกมา'],['Model','Unit','Baht/unit','Opening stock']).map(h=>`<th>${h}</th>`).join('')}<th></th></tr></thead><tbody>`+P.map(p=>{const k=`p.${p.id}.`;return`<tr><td>${inp('cfg',k+'name','text',L('ชื่อรุ่น ','Model name ')+p.name,p.name,'class="l" style="width:110px;font-weight:600"')}</td><td>${inp('cfg',k+'unit','text',L('หน่วย ','Unit ')+p.name,p.unit,'style="width:64px"')}</td><td>${inp('cfg',k+'price','price',L('ราคา ','Price ')+p.name,p.price,`placeholder="${L('รอราคา','No price')}" style="width:96px"`)}</td><td>${inp('cfg',k+'stock','int',L('สต็อกยกมา ','Opening stock ')+p.name,p.stock,'style="width:90px"')}</td><td><button data-del="${esc(p.id)}" aria-label="${L('ลบ','Delete')} ${esc(p.name)}">${arm==='d'+p.id?L('ยืนยันลบ','Confirm'):L('ลบ','Delete')}</button></td></tr>`}).join('')+'</tbody>');
+  hist();
+  if(cur&&$('dlg').open){const p=P.find(p=>p.id===cur[0]);if(!p)$('dlg').close();else{const l=p.lots[cur[1]],k=`${p.id}.${l.m}.`,n=`${p.name} ${M[l.m]}`;
+    put('dlg',`<div class="row sp"><h2>${esc(p.name)} ${L('ล็อต '+M[l.m],M[l.m]+' batch')}</h2><button data-close>${L('ปิด','Close')}</button></div><div>${L('ต้องผลิต','To produce:')} ${f(l.make)} ${esc(p.unit)}</div>
+    <div class="f"><label>${L('เป้าขาย','Sales target')}${inp(S.s,p.id+'.'+l.m,'int',`${L('เป้าขาย','Target')} ${n} (${SC[S.s]})`,p.q[l.m]).replace('id="i-','id="d-')}</label><label>${L('สถานะ','Status')}${stSel(S,l).replace('id="s-','id="ds-')}</label>
+    ${DK.map((c,i)=>`<label>${DN[i]}${inp('lot',k+c,'date',DN[i]+' '+n,dv(l.d[i])).replace('id="i-','id="d-')}</label>`).join('')}
+    <label class="full">${L('หมายเหตุ','Note')}${inp('lot',k+'note','text',L('หมายเหตุ ','Note ')+n,l.note).replace('id="i-','id="d-')}</label></div><small>${L('บันทึกทันทีเมื่อแก้แต่ละช่อง','Each field saves as soon as you change it.')}${warn(l)?`<b style="display:block;color:var(--bad)">! ${warn(l)}</b>`:''}</small>`)}}
+  $('undo').disabled=!undoS.length;$('redo').disabled=!redoS.length;
+}
+// ประวัติที่บันทึกเป็นภาษาไทย แสดงเป็นอังกฤษเมื่อเลือก English
+const DICT=[...ST.map((t,i)=>[t,SE[i]]),...MT.map((t,i)=>[t,ME[i]]),...DT.map((t,i)=>[t,DE[i]]),['คืนเป้าตามไฟล์แผน','Reset to plan file'],['ตามไฟล์แผน','to plan file'],['คืนเป้า','Reset target'],['เรียกคืนเวอร์ชัน','Restored version'],['วางเป้าขาย','Pasted targets'],['ช่อง เริ่มที่','cells from'],['วันพร้อมขาย','Ready date'],['พร้อมขาย','Ready to sell'],['ยังไม่เริ่ม','Not started'],['สถานะทุกรุ่น','Status, all models'],['สถานะ','Status'],['เป้าเติบโต','Growth target'],['เป้าขาย','Target'],['ปรับเป้า','Adjusted target'],['ผลิตเสร็จ','Finished'],['หมายเหตุ','Note'],['เพิ่มรุ่นใหม่','Added a model'],['รุ่นใหม่','New model'],['ลบรุ่น','Deleted model'],['ทุกรุ่น','All models'],['ชื่อรุ่น','Model name'],['ชื่อขั้นตอน','Stage name'],['ชื่อแผน','Plan name'],['หน่วย','Unit'],['ราคา','Price'],['สต็อกยกมา','Opening stock'],['นำเข้าไฟล์','Imported'],['เลิกทำ:','Undo:'],['ทำซ้ำ:','Redo:'],['ย้อนกลับ:','Reverted:'],['ว่าง','empty']].sort((a,b)=>b[0].length-a[0].length);
+const logT=t=>lang==='en'?DICT.reduce((s,[a,b])=>s.replaceAll(a,b),t):t;
+function setLang(l,save){
+  lang=l;M=L(MT,ME);STAGE=L(ST,SE);DN=L(DT,DE);document.documentElement.lang=l;
+  if(save)try{localStorage.setItem('river-lang',l)}catch{}
+  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.th??=e.innerHTML;if(e.id!=='sync')e.innerHTML=L(e.dataset.th,e.dataset.en)});
+  for(const[k,a]of[['ena','aria-label'],['enp','placeholder'],['enl','data-l']])document.querySelectorAll(`[data-${k}]`).forEach(e=>{const t='th'+k;e.dataset[t]??=e.getAttribute(a);e.setAttribute(a,L(e.dataset[t],e.dataset[k]))});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+}
+const when=t=>new Date(t).toLocaleString(L('th-TH-u-ca-gregory','en-GB'),{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function hist(){
+  const q=$('q').value.trim().toLowerCase(),E=log.map(e=>({...e,t:logT(String(e.t))})).filter(e=>e.t.toLowerCase().includes(q));
+  put('log',E.map(e=>`<li><span>${esc(e.t)}<small>${when(e.at)}</small></span><button data-rev="${esc(e.id)}">${L('ย้อนกลับ','Revert')}</button></li>`).join('')||`<li>${q?L('ไม่พบรายการที่ค้นหา','No matching changes'):L('ยังไม่มีการแก้ไข ลองแก้เป้าขายสักช่อง รายการจะขึ้นที่นี่','No changes yet. Edit a sales target and it will appear here.')}</li>`);
+  put('vers',vers.map(v=>`<li><span>${esc(v.name)}<small>${when(v.at)}</small></span><span class="row" style="flex:none;flex-wrap:nowrap"><button data-res="${esc(v.id)}">${L('เรียกคืน','Restore')}</button><button data-vdel="${esc(v.id)}">${arm==='v'+v.id?L('ยืนยันลบ','Confirm'):L('ลบ','Delete')}</button></span></li>`).join('')||`<li>${L('ยังไม่มีเวอร์ชันที่บันทึก','No saved versions yet')}</li>`);
+}
+let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
+const sync=(s,e)=>{$('sync').textContent=s;$('sync').className=e?'err':''};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- บันทึก ---------- */
+const LS='river-plan-2027';
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({base,log:log.slice(0,1000),vers}));return true}catch{return false}}
+let chain=Promise.resolve();
+// ch = [[กลุ่ม, คีย์, ค่าเดิม, ค่าใหม่], ...]
+function commit(t,list,kind){
+  if(!ready){toast(L('กำลังโหลดข้อมูล รอสักครู่แล้วลองใหม่','Still loading. Wait a moment and try again.'));render();return}
+  const ch=list.map(([g,k,v])=>[g,k,raw(g,k),v]).filter(c=>JSON.stringify(c[2])!==JSON.stringify(c[3]));
+  if(!ch.length){render();return}
+  const e={id:uid(),at:Date.now(),t,ch};pend.push(...ch);
+  if(kind!=='undo')undoS.push(e);else redoS.push(e);if(!kind)redoS=[];
+  sync(L('กำลังบันทึก','Saving'));render();
+  chain=chain.then(()=>store(e)).then(()=>{sync(L('บันทึกแล้ว ','Saved ')+new Date().toLocaleTimeString(L('th-TH','en-GB'),{hour:'2-digit',minute:'2-digit'}))},x=>{
+    undoS=undoS.filter(u=>u!==e);redoS=redoS.filter(u=>u!==e);
+    sync(L('บันทึกไม่สำเร็จ','Not saved'),1);toast(x?.code==='invalid_argument'?L('บันทึกไม่ได้ คุณอาจมีสิทธิ์ดูอย่างเดียว','Could not save. You may have view-only access.'):x?.code==='quota_exceeded'?L('พื้นที่เก็บข้อมูลเต็ม','Storage is full'):L('บันทึกไม่สำเร็จ ค่ากลับเป็นค่าเดิม กรุณาลองใหม่','Could not save, so the old value is back. Please try again.'))}).then(()=>{pend=pend.filter(c=>!ch.includes(c));render()});
+}
+const absorb=ch=>{for(const[g,k,,v]of ch){base[g]={...base[g]};if(v==null)delete base[g][k];else base[g][k]=v}};
+async function store(e){
+  if(!db){const o=base,ol=log;base={...base};absorb(e.ch);log=[e,...log];if(!saveLocal()){base=o;log=ol;throw{code:'local'}}return}
+  for(const g of new Set(e.ch.map(c=>c[0]))){
+    const v=Object.fromEntries(e.ch.filter(c=>c[0]===g).map(c=>[c[1],c[3]])),ref=db.doc('plan/'+g);
+    if(!known[g]&&!(await ref.get()).exists)await ref.set({v});else await ref.update({v});known[g]=1}
+  absorb(e.ch);
+  await db.doc('log/'+e.id).set({at:e.at,t:e.t,ch:JSON.stringify(e.ch)});
+  if(!log.some(x=>x.id===e.id))log=[e,...log];
+}
+const inv=(e,t,kind)=>commit(t,e.ch.map(([g,k,o])=>[g,k,o??null]),kind);
+const undo=()=>{const e=undoS.pop();if(e)inv(e,L('เลิกทำ: ','Undo: ')+e.t.replace(/^(ทำซ้ำ|Redo): /,''),'undo')},redo=()=>{const e=redoS.pop();if(e)inv(e,L('ทำซ้ำ: ','Redo: ')+e.t.replace(/^(เลิกทำ|Undo): /,''),'redo')};
+const snap=()=>Object.fromEntries(GROUPS.map(g=>[g,Object.fromEntries([...allKeys(g)].map(k=>[k,raw(g,k)]).filter(x=>x[1]!=null))]));
+function restore(sn,t){const l=[];for(const g of GROUPS){const n=sn?.[g]||{};for(const k of new Set([...allKeys(g),...Object.keys(n)])){const v=n[k]??null;if(v===null||['string','number','boolean'].includes(typeof v))l.push([g,k,v])}}commit(t,l)}
+
+/* ---------- เหตุการณ์ ---------- */
+const parse=(t,v)=>{v=v.trim();if(t==='text')return v;if(t==='date')return v===''?'':/^20[23]\d-\d\d-\d\d$/.test(v)?v:undefined;const s=v.replace(/,/g,'');if(s==='')return t==='price'?'':0;const n=Number(s);return Number.isFinite(n)&&n>=0&&n<1e9?(t==='int'?Math.round(n):n):undefined};
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset;
+  if(el.type==='date'&&el.value&&parse('date',el.value)===undefined)return; // กำลังพิมพ์ปีไม่ครบ
+  if(d.g){const sel=el.nodeName==='SELECT',old=sel?d.v:el.getAttribute('value')??'',v=parse(d.t,el.value);
+    if(v===undefined||(d.t==='text'&&v===''&&/name|title|unit/.test(d.k))){el.value=old;toast(d.t==='date'?L('กรุณาเลือกวันที่','Please pick a date'):d.t==='text'?L('ช่องนี้เว้นว่างไม่ได้','This field cannot be empty'):L('กรุณาใส่ตัวเลขตั้งแต่ 0 ขึ้นไป','Enter a number of 0 or more'));return}
+    if(!sel)el.value=v;if(String(v)===old)return;
+    const n=x=>sel?el.options[x].text:x===''?L('ว่าง','empty'):d.t==='date'?dt(day(String(x))):d.t==='text'?x:f(+x);
+    commit(`${d.l}: ${n(old)} → ${n(v)}`,[[d.g,d.k,d.t==='date'&&v===''?null:v]])}
+  else if(d.all&&el.value!==''){const S=calc(),v=d.all==='step'?+el.value:el.value;el.value='';
+    commit(d.all==='step'?`${L('สถานะทุกรุ่น','Status, all models')} ${M[mon]} → ${stN(v)}`:`${DN[DK.indexOf(d.all)]} ${L('ทุกรุ่น','All models')} ${M[mon]} → ${dt(day(v))}`,S.P.filter(p=>p.lots[mon].make>0).map(p=>['lot',`${p.id}.${mon}.${d.all}`,v]))}
+  else if(el.id==='imp'&&el.files[0]){const fl=el.files[0];fl.text().then(x=>{const o=JSON.parse(x);if(o.app!==LS)throw 0;restore(o.plan,L('นำเข้าไฟล์ ','Imported ')+fl.name)}).catch(()=>toast(L('ไฟล์นี้ไม่ใช่ไฟล์สำรองของ dashboard นี้','This is not a backup file from this dashboard')));el.value=''}
+});
+$('q').addEventListener('input',hist);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('dlg'))$('dlg').close();if(!b)return;const d=b.dataset;
+  const sure=k=>{if(arm===k){arm=null;return true}arm=k;render();setTimeout(()=>{if(arm===k){arm=null;render()}},4000)};
+  if(d.lang){setLang(d.lang,1);sync(ready?L('บันทึกอัตโนมัติ','Saves automatically'):L('กำลังโหลดข้อมูล','Loading data'));render()}
+  else if(d.scn)commit(`${L('เป้าเติบโต','Growth target')} ${SC[calc().s]} → ${SC[d.scn]}`,[['cfg','scn',d.scn]]);
+  else if(d.mon){mon=+d.mon;render()}
+  else if(d.z){zoom=+d.z;document.querySelectorAll('[data-z]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}
+  else if(d.lot){const[i,m]=d.lot.split('|');cur=[i,+m];$('dlg').replaceChildren();$('tip').hidden=true;$('dlg').showModal();render()}
+  else if('close'in d)$('dlg').close();
+  else if(d.del){if(sure('d'+d.del))commit(L('ลบรุ่น ','Deleted model ')+calc().P.find(p=>p.id===d.del).name,[['cfg',`p.${d.del}.del`,true]])}
+  else if(d.rev){const x=log.find(l=>l.id===d.rev);if(x)inv(x,L('ย้อนกลับ: ','Reverted: ')+x.t)}
+  else if(d.res){const v=vers.find(v=>v.id===d.res);if(v)restore(v.snap,L('เรียกคืนเวอร์ชัน ','Restored version ')+v.name)}
+  else if(d.vdel){if(sure('v'+d.vdel)){if(db)db.doc('versions/'+d.vdel).delete().catch(()=>toast(L('ลบไม่สำเร็จ','Could not delete')));else{vers=vers.filter(v=>v.id!==d.vdel);saveLocal()}render()}}
+});
+$('undo').onclick=undo;$('redo').onclick=redo;
+$('addP').onclick=()=>{const id='x'+uid();commit(L('เพิ่มรุ่นใหม่','Added a model'),[['cfg',`p.${id}.name`,L('รุ่นใหม่','New model')]]);const i=$(`i-cfg-p.${id}.name`);i?.focus();i?.select()};
+$('doPc').onclick=()=>{const v=parseFloat($('pc').value);if(!Number.isFinite(v)||v<-100||v>1000||!v){toast(L('ใส่เปอร์เซ็นต์ระหว่าง -100 ถึง 1000','Enter a percent from -100 to 1000'));return}const S=calc(),id=$('sp').value,ps=S.P.filter(p=>!id||p.id===id);
+  commit(`${L('ปรับเป้า','Adjusted target')} ${id?ps[0].name:L('ทุกรุ่น','All models')} ${v>0?'+':''}${v}% (${SC[S.s]})`,ps.flatMap(p=>p.q.map((q,m)=>[S.s,p.id+'.'+m,Math.round(q*(1+v/100))])));$('pc').value=''};
+$('toPdf').onclick=()=>{const S=calc(),id=$('sp').value,ps=S.P.filter(p=>!id||p.id===id);commit(`${L('คืนเป้าตามไฟล์แผน','Reset to plan file')} ${id?ps[0].name:L('ทุกรุ่น','All models')} (${SC[S.s]})`,ps.flatMap(p=>R.map(m=>[S.s,p.id+'.'+m,null])))};
+$('saveV').onclick=()=>{if(!ready)return;const v={id:uid(),at:Date.now(),name:$('vn').value.trim()||L('เวอร์ชัน ','Version ')+when(Date.now()),snap:snap()};
+  if(db)db.doc('versions/'+v.id).set({at:v.at,name:v.name,snap:JSON.stringify(v.snap)}).then(()=>{$('vn').value='';toast(L('บันทึกเวอร์ชันแล้ว','Version saved'))},()=>toast(L('บันทึกเวอร์ชันไม่สำเร็จ','Version not saved')));
+  else{vers=[v,...vers];if(saveLocal()){$('vn').value='';toast(L('บันทึกเวอร์ชันแล้ว','Version saved'))}else{vers.shift();toast(L('บันทึกเวอร์ชันไม่สำเร็จ','Version not saved'))}render()}};
+document.addEventListener('keydown',e=>{const d=e.target.dataset||{};
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.nodeName)){e.preventDefault();e.shiftKey?redo():undo()}
+  if(e.key==='Enter'&&e.target.nodeName==='INPUT'){if(d.r!=null){const n=document.querySelector(`#grid [data-r="${+d.r+1}"][data-c="${d.c}"]`);n?n.focus():e.target.blur()}else if(d.g)e.target.blur();else if(e.target.id==='vn')$('saveV').click();else if(e.target.id==='pc')$('doPc').click()}
+  if(d.r!=null&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();document.querySelector(`#grid [data-r="${+d.r+(e.key==='ArrowUp'?-1:1)}"][data-c="${d.c}"]`)?.focus()}
+  if(e.target.matches?.('label.btn')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('imp').click()}});
+$('grid').addEventListener('focusin',e=>e.target.select?.());
+$('grid').addEventListener('paste',e=>{const x=e.clipboardData.getData('text').replace(/\r/g,'').replace(/\n$/,'');if(!/[\t\n]/.test(x))return;e.preventDefault();const S=calc(),r=+e.target.dataset.r,c=+e.target.dataset.c,l=[];
+  x.split('\n').forEach((y,i)=>y.split('\t').forEach((v,j)=>{const p=S.P[c+j],n=parse('int',v);if(p&&r+i<12&&n!==undefined)l.push([S.s,p.id+'.'+(r+i),n])}));
+  e.target.blur();if(l.length)commit(`${L('วางเป้าขาย','Pasted targets')} ${l.length} ${L('ช่อง เริ่มที่','cells from')} ${S.P[c].name} ${M[r]} (${SC[S.s]})`,l);else toast(L('ไม่พบตัวเลขที่วางได้','No numbers to paste'))});
+const tip=e=>{const h=e.target.closest?.('[data-tip]'),t=$('tip');if(!h){t.hidden=true;return}t.textContent=h.dataset.tip;t.hidden=false;const b=h.getBoundingClientRect(),x=e.clientX||b.left,y=e.clientY||b.bottom;t.style.left=Math.max(8,Math.min(x+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=(y+18+t.offsetHeight>innerHeight?y-t.offsetHeight-12:y+18)+'px'};
+document.addEventListener('pointermove',tip);document.addEventListener('focusin',tip);document.addEventListener('scroll',()=>$('tip').hidden=true,true);
+async function out(name,data,type){try{if(window.claude?.use){if(!dl){toast(L('ดาวน์โหลดไม่ได้ในหน้านี้','Downloads are not available here'));return}await dl.save({filename:name,data})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}}catch{toast(L('ไม่ได้บันทึกไฟล์','File not saved'))}}
+$('json').onclick=()=>out('river-plan-2027.json',JSON.stringify({app:LS,at:Date.now(),plan:snap()},null,1),'application/json');
+$('csv').onclick=()=>{const S=calc(),c=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},A=[[...L(['เดือน','รุ่น','หน่วย','เป้าขาย','ต้องผลิต','สถานะ'],['Month','Model','Unit','Target','To produce','Status']),...DN,...L(['ตรวจสอบ','บาท/หน่วย','งบต้นทุนตามเป้า','หมายเหตุ'],['Check','Baht/unit','Cost at target','Note'])]];
+  R.forEach(m=>S.P.forEach(p=>{const l=p.lots[m];A.push([M[m]+' 2027',p.name,p.unit,p.q[m],l.make,stN(l.st),...l.d.map(dv),warn(l),p.price,p.price===''?'':p.price*p.q[m],l.note])}));out('river-plan-2027.csv','\ufeff'+A.map(r=>r.map(c).join(',')).join('\r\n'),'text/csv')};
+
+/* ---------- เริ่มต้น ---------- */
+function local(msg){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');base=o.base||{};log=o.log||[];vers=o.vers||[];sync(msg)}catch{sync(L('เบราว์เซอร์นี้บันทึกไม่ได้','This browser cannot save'),1)}ready=true;render()}
+let pref;try{pref=localStorage.getItem('river-lang')}catch{}
+setLang(location.hash==='#en'?'en':location.hash==='#th'?'th':pref==='en'?'en':'th');
+if(lang==='en')sync('Loading data');
+render();
+if(!window.claude?.use)local(L('บันทึกอัตโนมัติในเบราว์เซอร์นี้','Saves automatically in this browser'));
+else{
+  window.claude.use('downloads').then(x=>dl=x);
+  window.claude.use('db').then(x=>{if(!x){sync(L('เชื่อมต่อที่เก็บข้อมูลไม่ได้ แก้ไขไม่ได้ในขณะนี้','Storage unavailable, editing is off'),1);return}
+    db=x;const slow=setTimeout(()=>sync(L('ยังเชื่อมต่อข้อมูลไม่ได้ กำลังลองต่อ','No connection yet, still trying'),1),1e4),bad=()=>{clearTimeout(slow);ready=false;sync(L('ขาดการเชื่อมต่อ กรุณาเปิดหน้านี้ใหม่','Connection lost. Please reopen this page.'),1)};
+    db.collection('plan').onSnapshot(s=>{const n={};s.docs.forEach(d=>{known[d.id]=1;n[d.id]=Object.fromEntries(Object.entries(d.data().v||{}).filter(x=>x[1]!=null))});base=n;
+      if(!s.metadata.fromCache&&!ready){ready=true;clearTimeout(slow);sync(L('บันทึกอัตโนมัติ พร้อมแก้ไข','Saves automatically, ready to edit'))}render()},bad);
+    const J=t=>{try{return JSON.parse(t)}catch{return null}};
+    db.collection('log').orderBy('at','desc').limit(300).onSnapshot(s=>{log=s.docs.map(d=>({id:d.id,at:+d.data().at||0,t:String(d.data().t),ch:J(d.data().ch)||[]}));hist()},()=>{});
+    db.collection('versions').orderBy('at','desc').limit(100).onSnapshot(s=>{vers=s.docs.map(d=>({id:d.id,at:+d.data().at||0,name:String(d.data().name),snap:J(d.data().snap)})).filter(v=>v.snap);hist()},()=>{});
+  });
+}
+}
+</script>
+</body></html>
