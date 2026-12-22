@@ -115,9 +115,10 @@ footer{padding-block:28px 40px;color:var(--mut);font-size:14px}
 <div class="kpi"><div class="w" id="kpi"></div></div>
 <nav class="bar"><div class="w">
   <a href="#timeline">Timeline</a><a href="#lot-list" data-en="Production">งานผลิต</a><a href="#targets" data-en="Sales targets">เป้าขาย</a><a href="#models" data-en="Models">รุ่นสินค้า</a><a href="#history" data-en="History">ประวัติ</a>
-  <button id="undo" disabled data-en="Undo">เลิกทำ</button><button id="redo" disabled data-en="Redo">ทำซ้ำ</button><span id="sync" role="status" data-en="Loading data">กำลังโหลดข้อมูล</span>
+  <button id="undo" disabled data-en="Undo">เลิกทำ</button><button id="redo" disabled data-en="Redo">ทำซ้ำ</button><button id="conn" class="main" hidden></button><span id="sync" role="status" data-en="Loading data">กำลังโหลดข้อมูล</span>
 </div></nav>
 <main>
+<div class="w" id="oldbox" hidden><div class="note row sp"><span id="oldtxt"></span><span class="row"><button id="oldup" data-en="Add to shared data">นำขึ้นข้อมูลกลาง</button><button id="oldno" data-en="Discard">ไม่ใช้</button></span></div></div>
 <section id="timeline"><div class="w">
   <div class="row sp"><h2 data-en="Production timeline">Timeline การผลิต</h2><div class="seg"><button data-z="0" aria-pressed="true" data-en="Full year">ทั้งปี</button><button data-z="1" aria-pressed="false" data-en="Zoom in">ขยาย</button></div></div>
   <p data-en="The number is the quantity to produce for that sales month, and its colour is the status. A bar appears once dates are set, from production finish to ETA. Select a batch to edit it.">ตัวเลขคือจำนวนที่ต้องผลิตของเดือนขายนั้น สีบอกสถานะ เมื่อใส่วันที่แล้วจะมีแท่งยาวตั้งแต่ผลิตเสร็จถึง ETA กดที่ล็อตเพื่อแก้ไข</p>
@@ -164,7 +165,12 @@ footer{padding-block:28px 40px;color:var(--mut);font-size:14px}
 <dt>ULTRA80</dt><dd data-en="Based only on the set ratio. Separate ULTRA18 sales are not included.">ใช้เฉพาะสัดส่วนจากชุด ไม่รวมยอดขายแยกของ ULTRA18</dd></dl></div></section>
 </main>
 <footer><div class="w" data-en="Based on the 2027 stock plan file for 9 models, dated 18 Dec 2026">อ้างอิงไฟล์แผนสต็อก 9 รุ่น ปี 2027 แผน ณ 18 Dec 2026</div></footer>
-<dialog id="dlg" aria-label="แก้ไขล็อต" data-ena="Edit batch"></dialog><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-label="แก้ไขล็อต" data-ena="Edit batch"></dialog><dialog id="cdlg" aria-label="เชื่อมต่อเพื่อแก้ไข" data-ena="Connect to edit"><div class="row sp"><h2 data-en="Connect to edit">เชื่อมต่อเพื่อแก้ไข</h2><button data-cclose data-en="Close">ปิด</button></div>
+<p data-en="Anyone with the link can view. To edit, each device needs the access key once. Edits are then saved to GitHub and appear on every device.">ทุกคนที่มีลิงก์ดูได้ แต่เครื่องที่จะแก้ไขต้องใส่รหัสเข้าถึง 1 ครั้ง จากนั้นการแก้ไขจะบันทึกลง GitHub และขึ้นทุกเครื่อง</p>
+<label><span data-en="GitHub access key (token)">รหัสเข้าถึงจาก GitHub (token)</span><input id="tok" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+<p id="cerr" style="color:var(--bad);font-weight:600" role="alert"></p>
+<div class="row"><button class="main" id="cgo" data-en="Connect">เชื่อมต่อ</button><button id="cout" hidden data-en="Remove key from this device">ลบรหัสออกจากเครื่องนี้</button></div>
+<p style="font-size:14px;color:var(--mut)" data-en="The key is kept only in this browser. Do not use a shared or public computer.">รหัสเก็บไว้ในเบราว์เซอร์นี้เท่านั้น อย่าใส่ในเครื่องสาธารณะหรือเครื่องที่ใช้ร่วมกับคนอื่น</p></dialog><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -242,7 +248,7 @@ function calc(){
   return{s,P,T,bud,tot:bud.reduce((a,b)=>a+b,0),make:P.reduce((a,p)=>a+p.lots.reduce((x,l)=>x+l.make,0)*(p.price||0),0)};
 }
 const stN=i=>STAGE[i],dv=x=>x===null?'':iso(x);
-const warn=l=>!l.make?'':l.miss>=0?`${L('เลย','Past')} ${DN[l.miss]}`:l.order?L('ลำดับวันที่ไม่ถูกต้อง','Dates out of order'):l.slow?L('ETA หลังเดือนขาย','ETA after sales month'):'';
+const warn=l=>!l.make?'':l.miss>=0?`${L('เลย','Past ')}${DN[l.miss]}`:l.order?L('ลำดับวันที่ไม่ถูกต้อง','Dates out of order'):l.slow?L('ETA หลังเดือนขาย','ETA after sales month'):'';
 const inp=(g,k,t,l,v,x='')=>`<input id="i-${esc(g+'-'+k)}" data-g="${g}" data-k="${esc(k)}" data-t="${t}" data-l="${esc(l)}" aria-label="${esc(l)}" value="${esc(v)}" ${t==='date'?'type="date"':t==='text'?'':'inputmode="numeric"'} ${x}>`;
 const stSel=(S,l)=>`<select id="s-${esc(l.p.id)}-${l.m}" data-g="lot" data-k="${esc(l.p.id)}.${l.m}.step" data-t="int" data-l="${L('สถานะ','Status')} ${esc(l.p.name)} ${M[l.m]}" aria-label="${L('สถานะ','Status')} ${esc(l.p.name)} ${M[l.m]}" data-v="${l.st}">${STAGE.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>`;
 
@@ -304,7 +310,7 @@ function render(){
   $('undo').disabled=!undoS.length;$('redo').disabled=!redoS.length;
 }
 // ประวัติที่บันทึกเป็นภาษาไทย แสดงเป็นอังกฤษเมื่อเลือก English
-const DICT=[...ST.map((t,i)=>[t,SE[i]]),...MT.map((t,i)=>[t,ME[i]]),...DT.map((t,i)=>[t,DE[i]]),['คืนเป้าตามไฟล์แผน','Reset to plan file'],['ตามไฟล์แผน','to plan file'],['คืนเป้า','Reset target'],['เรียกคืนเวอร์ชัน','Restored version'],['วางเป้าขาย','Pasted targets'],['ช่อง เริ่มที่','cells from'],['วันพร้อมขาย','Ready date'],['พร้อมขาย','Ready to sell'],['ยังไม่เริ่ม','Not started'],['สถานะทุกรุ่น','Status, all models'],['สถานะ','Status'],['เป้าเติบโต','Growth target'],['เป้าขาย','Target'],['ปรับเป้า','Adjusted target'],['ผลิตเสร็จ','Finished'],['หมายเหตุ','Note'],['เพิ่มรุ่นใหม่','Added a model'],['รุ่นใหม่','New model'],['ลบรุ่น','Deleted model'],['ทุกรุ่น','All models'],['ชื่อรุ่น','Model name'],['ชื่อขั้นตอน','Stage name'],['ชื่อแผน','Plan name'],['หน่วย','Unit'],['ราคา','Price'],['สต็อกยกมา','Opening stock'],['นำเข้าไฟล์','Imported'],['เลิกทำ:','Undo:'],['ทำซ้ำ:','Redo:'],['ย้อนกลับ:','Reverted:'],['ว่าง','empty']].sort((a,b)=>b[0].length-a[0].length);
+const DICT=[...ST.map((t,i)=>[t,SE[i]]),...MT.map((t,i)=>[t,ME[i]]),...DT.map((t,i)=>[t,DE[i]]),['คืนเป้าตามไฟล์แผน','Reset to plan file'],['นำข้อมูลเดิมจากเครื่องขึ้นข้อมูลกลาง','Added earlier data from a device'],['ตามไฟล์แผน','to plan file'],['คืนเป้า','Reset target'],['เรียกคืนเวอร์ชัน','Restored version'],['วางเป้าขาย','Pasted targets'],['ช่อง เริ่มที่','cells from'],['วันพร้อมขาย','Ready date'],['พร้อมขาย','Ready to sell'],['ยังไม่เริ่ม','Not started'],['สถานะทุกรุ่น','Status, all models'],['สถานะ','Status'],['เป้าเติบโต','Growth target'],['เป้าขาย','Target'],['ปรับเป้า','Adjusted target'],['ผลิตเสร็จ','Finished'],['หมายเหตุ','Note'],['เพิ่มรุ่นใหม่','Added a model'],['รุ่นใหม่','New model'],['ลบรุ่น','Deleted model'],['ทุกรุ่น','All models'],['ชื่อรุ่น','Model name'],['ชื่อขั้นตอน','Stage name'],['ชื่อแผน','Plan name'],['หน่วย','Unit'],['ราคา','Price'],['สต็อกยกมา','Opening stock'],['นำเข้าไฟล์','Imported'],['เลิกทำ:','Undo:'],['ทำซ้ำ:','Redo:'],['ย้อนกลับ:','Reverted:'],['ว่าง','empty']].sort((a,b)=>b[0].length-a[0].length);
 const logT=t=>lang==='en'?DICT.reduce((s,[a,b])=>s.replaceAll(a,b),t):t;
 function setLang(l,save){
   lang=l;M=L(MT,ME);STAGE=L(ST,SE);DN=L(DT,DE);document.documentElement.lang=l;
@@ -323,6 +329,64 @@ let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTi
 const sync=(s,e)=>{$('sync').textContent=s;$('sync').className=e?'err':''};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
+/* ---------- ที่เก็บข้อมูลกลางบน GitHub ----------
+   ข้อมูลอยู่ในไฟล์ plan.json บน branch "data" ทุกการบันทึกคือ 1 commit
+   อ่านได้โดยไม่ต้องมี token, เขียนต้องมี token (Contents: Read and write) ซึ่งเก็บใน localStorage ของแต่ละเครื่อง
+   ห้ามเขียน token ลงในไฟล์นี้ เพราะ repository เป็นสาธารณะ */
+const GH={repo:'RIVER-ACOUSTICS/STOCK-PLANING',branch:'data',file:'plan.json'},useGH=!window.claude?.use&&location.hostname==='river-acoustics.github.io';
+const API='https://api.github.com/repos/'+GH.repo,TK='river-gh-token';
+let token='',etag='',remote=null,busy=0;
+if(useGH)try{token=localStorage.getItem(TK)||''}catch{}
+const b64=t=>{let o='';for(const c of new TextEncoder().encode(t))o+=String.fromCharCode(c);return btoa(o)},un64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,o={},tk=token){
+  const h={Accept:'application/vnd.github+json',...o.headers};if(tk)h.Authorization='Bearer '+tk;
+  let x;try{x=await fetch(API+path,{...o,headers:h,cache:'no-store'})}catch{throw{code:'net'}}
+  if(x.ok||x.status===304)return x;
+  const limited=x.status===429||x.status===403&&x.headers.get('x-ratelimit-remaining')==='0';
+  throw{code:limited?'limit':x.status===401?'token':x.status===403?'perm':x.status===409||x.status===422?'conflict':x.status===404?'missing':'net'}}
+const FP='/contents/'+GH.file;
+async function ghRead(fresh){
+  const x=await gh(FP+'?ref='+GH.branch,{headers:etag&&!fresh?{'If-None-Match':etag}:{}});if(x.status===304)return null;
+  const j=await x.json(),d=JSON.parse(un64(j.content)),e=x.headers.get('etag')||'';
+  return{sha:j.sha,etag:e,d:{base:d.base||{},log:Array.isArray(d.log)?d.log:[],vers:Array.isArray(d.vers)?d.vers:[]}}}
+function take(d){remote=d;base=d.base;log=d.log;vers=d.vers}
+// อ่านล่าสุด ใส่เฉพาะสิ่งที่แก้ แล้วเขียนกลับ ถ้ามีเครื่องอื่นเขียนแทรก ให้อ่านใหม่แล้วลองอีกครั้ง
+async function ghWrite(fn){
+  if(!token)throw{code:'notoken'};busy++;
+  try{for(let i=0;;i++){
+    const c=await ghRead(true),d=fn(c.d);d.log=d.log.slice(0,300);d.vers=d.vers.slice(0,30);
+    try{await gh(FP,{method:'PUT',body:JSON.stringify({message:'Update plan data',content:b64(JSON.stringify(d)),sha:c.sha,branch:GH.branch})});etag='';take(d);return}
+    catch(x){if(x.code!=='conflict'||i>4)throw x;await new Promise(r=>setTimeout(r,300+Math.random()*900*(i+1)))}}}
+  finally{busy--}}
+const ghErr=c=>({notoken:L('เครื่องนี้ยังไม่ได้เชื่อมต่อ จึงแก้ไขไม่ได้','This device is not connected, so it cannot edit'),token:L('รหัสเข้าถึงไม่ถูกต้องหรือหมดอายุ','The access key is wrong or has expired'),perm:L('รหัสนี้ไม่มีสิทธิ์บันทึก ต้องเลือก Contents: Read and write','This key cannot save. It needs Contents: Read and write'),missing:L('รหัสนี้เข้าถึง repository หรือข้อมูลไม่ได้','This key cannot reach the repository or its data'),limit:L('เรียก GitHub บ่อยเกินไป กรุณารอสักครู่','Too many GitHub requests. Please wait a while'),conflict:L('มีเครื่องอื่นบันทึกพร้อมกัน กรุณาลองใหม่','Another device saved at the same time. Please try again'),net:L('ติดต่อ GitHub ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่','Cannot reach GitHub. Check the internet and try again')})[c];
+const idle=()=>sync(token?L('ข้อมูลกลาง พร้อมแก้ไข','Shared data, ready to edit'):L('ข้อมูลกลาง ดูอย่างเดียว','Shared data, view only'));
+function connBtn(){$('conn').hidden=!useGH;$('conn').textContent=token?L('การเชื่อมต่อ','Connection'):L('เชื่อมต่อเพื่อแก้ไข','Connect to edit')}
+const old=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null')}catch{return null}},oldList=()=>{const o=old()?.base||{};return GROUPS.flatMap(g=>Object.entries(o[g]||{}).filter(([k,v])=>['string','number','boolean'].includes(typeof v)&&v!==raw(g,k)).map(([k,v])=>[g,k,v]))};
+function oldBox(){const n=useGH&&ready?oldList().length:0;$('oldbox').hidden=!n;$('oldtxt').textContent=L(`เครื่องนี้มีข้อมูลที่แก้ไว้ก่อนหน้า ${n} ช่อง ซึ่งยังไม่อยู่ในข้อมูลกลาง ถ้านำขึ้น จะแทนค่าของช่องเหล่านั้นในทุกเครื่อง`,`This device has ${n} earlier edits that are not in the shared data. Adding them replaces those values on every device.`)}
+async function ghPull(quiet){
+  if(busy||pend.length)return;
+  try{const c=await ghRead();if(busy||pend.length)return;if(c){etag=c.etag;take(c.d);ready=true;render();oldBox()}idle()}
+  catch(x){if(!quiet||x.code!=='limit')sync(x.code==='token'?ghErr('token'):L('อ่านข้อมูลล่าสุดไม่ได้ ','Could not load the latest data. ')+ghErr(x.code||'net'),1)}}
+function ghStart(){
+  connBtn();ghPull();let last=Date.now();
+  // มี token ตรวจทุก 30 วินาที ไม่มี token ทุก 3 นาที (GitHub จำกัด 60 ครั้งต่อชั่วโมง)
+  setInterval(()=>{if(!document.hidden&&Date.now()-last>=(token?3e4:18e4)){last=Date.now();ghPull(1)}},5e3);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>1e4){last=Date.now();ghPull(1)}});
+  $('conn').onclick=()=>{$('cerr').textContent='';$('tok').value='';$('cout').hidden=!token;$('cdlg').showModal()};
+  $('cgo').onclick=async()=>{const t=$('tok').value.trim();if(!t){$('cerr').textContent=L('กรุณาใส่รหัส','Please enter the key');return}
+    $('cgo').disabled=true;$('cerr').textContent='';
+    try{// ทดสอบสิทธิ์เขียนจริงด้วย blob ที่ไม่ผูกกับไฟล์ใด
+      await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:'ok',encoding:'utf-8'})},t);
+      token=t;etag='';let kept=true;try{localStorage.setItem(TK,t)}catch{kept=false}
+      $('cdlg').close();connBtn();toast(kept?L('เชื่อมต่อแล้ว แก้ไขได้เลย','Connected. You can edit now'):L('เชื่อมต่อแล้ว แต่เบราว์เซอร์นี้จำรหัสไม่ได้','Connected, but this browser cannot remember the key'));await ghPull()}
+    catch(x){$('cerr').textContent=ghErr(x.code)||ghErr('net')}finally{$('cgo').disabled=false;$('tok').value=''}};
+  $('cout').onclick=()=>{token='';etag='';try{localStorage.removeItem(TK)}catch{}$('cdlg').close();connBtn();idle()};
+  $('cdlg').addEventListener('click',e=>{if(e.target===$('cdlg')||e.target.closest('[data-cclose]'))$('cdlg').close()});
+  $('tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('cgo').click()});
+  $('oldup').onclick=()=>{if(!token){$('conn').click();return}commit(L('นำข้อมูลเดิมจากเครื่องขึ้นข้อมูลกลาง','Added earlier data from a device'),oldList());chain.then(oldBox)};
+  let sure=0;$('oldno').onclick=()=>{if(!sure){sure=1;$('oldno').textContent=L('ยืนยันทิ้งข้อมูลเดิม','Confirm discard');setTimeout(()=>{sure=0;$('oldno').textContent=L('ไม่ใช้','Discard')},4000);return}try{localStorage.removeItem(LS)}catch{}oldBox()};
+}
+
 /* ---------- บันทึก ---------- */
 const LS='river-plan-2027';
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({base,log:log.slice(0,1000),vers}));return true}catch{return false}}
@@ -330,6 +394,7 @@ let chain=Promise.resolve();
 // ch = [[กลุ่ม, คีย์, ค่าเดิม, ค่าใหม่], ...]
 function commit(t,list,kind){
   if(!ready){toast(L('กำลังโหลดข้อมูล รอสักครู่แล้วลองใหม่','Still loading. Wait a moment and try again.'));render();return}
+  if(useGH&&!token){toast(ghErr('notoken'));render();if(!$('dlg').open)$('conn').click();return}
   const ch=list.map(([g,k,v])=>[g,k,raw(g,k),v]).filter(c=>JSON.stringify(c[2])!==JSON.stringify(c[3]));
   if(!ch.length){render();return}
   const e={id:uid(),at:Date.now(),t,ch};pend.push(...ch);
@@ -337,10 +402,11 @@ function commit(t,list,kind){
   sync(L('กำลังบันทึก','Saving'));render();
   chain=chain.then(()=>store(e)).then(()=>{sync(L('บันทึกแล้ว ','Saved ')+new Date().toLocaleTimeString(L('th-TH','en-GB'),{hour:'2-digit',minute:'2-digit'}))},x=>{
     undoS=undoS.filter(u=>u!==e);redoS=redoS.filter(u=>u!==e);
-    sync(L('บันทึกไม่สำเร็จ','Not saved'),1);toast(x?.code==='invalid_argument'?L('บันทึกไม่ได้ คุณอาจมีสิทธิ์ดูอย่างเดียว','Could not save. You may have view-only access.'):x?.code==='quota_exceeded'?L('พื้นที่เก็บข้อมูลเต็ม','Storage is full'):L('บันทึกไม่สำเร็จ ค่ากลับเป็นค่าเดิม กรุณาลองใหม่','Could not save, so the old value is back. Please try again.'))}).then(()=>{pend=pend.filter(c=>!ch.includes(c));render()});
+    sync(L('บันทึกไม่สำเร็จ','Not saved'),1);toast(useGH&&ghErr(x?.code)?ghErr(x.code)+L(' ค่ากลับเป็นค่าเดิม','. The old value is back'):x?.code==='invalid_argument'?L('บันทึกไม่ได้ คุณอาจมีสิทธิ์ดูอย่างเดียว','Could not save. You may have view-only access.'):x?.code==='quota_exceeded'?L('พื้นที่เก็บข้อมูลเต็ม','Storage is full'):L('บันทึกไม่สำเร็จ ค่ากลับเป็นค่าเดิม กรุณาลองใหม่','Could not save, so the old value is back. Please try again.'))}).then(()=>{pend=pend.filter(c=>!ch.includes(c));render()});
 }
 const absorb=ch=>{for(const[g,k,,v]of ch){base[g]={...base[g]};if(v==null)delete base[g][k];else base[g][k]=v}};
 async function store(e){
+  if(useGH)return ghWrite(d=>{const b={...d.base};for(const[g,k,,v]of e.ch){b[g]={...b[g]};if(v==null)delete b[g][k];else b[g][k]=v}return{...d,base:b,log:[e,...d.log.filter(x=>x.id!==e.id)]}});
   if(!db){const o=base,ol=log;base={...base};absorb(e.ch);log=[e,...log];if(!saveLocal()){base=o;log=ol;throw{code:'local'}}return}
   for(const g of new Set(e.ch.map(c=>c[0]))){
     const v=Object.fromEntries(e.ch.filter(c=>c[0]===g).map(c=>[c[1],c[3]])),ref=db.doc('plan/'+g);
@@ -349,6 +415,7 @@ async function store(e){
   await db.doc('log/'+e.id).set({at:e.at,t:e.t,ch:JSON.stringify(e.ch)});
   if(!log.some(x=>x.id===e.id))log=[e,...log];
 }
+function ghVers(fn,ok,done){if(!token){toast(ghErr('notoken'));$('conn').click();return}chain=chain.then(()=>ghWrite(d=>({...d,vers:fn(d.vers)}))).then(()=>{toast(ok);done?.();render()},x=>toast(ghErr(x?.code)||ghErr('net')))}
 const inv=(e,t,kind)=>commit(t,e.ch.map(([g,k,o])=>[g,k,o??null]),kind);
 const undo=()=>{const e=undoS.pop();if(e)inv(e,L('เลิกทำ: ','Undo: ')+e.t.replace(/^(ทำซ้ำ|Redo): /,''),'undo')},redo=()=>{const e=redoS.pop();if(e)inv(e,L('ทำซ้ำ: ','Redo: ')+e.t.replace(/^(เลิกทำ|Undo): /,''),'redo')};
 const snap=()=>Object.fromEntries(GROUPS.map(g=>[g,Object.fromEntries([...allKeys(g)].map(k=>[k,raw(g,k)]).filter(x=>x[1]!=null))]));
@@ -370,7 +437,7 @@ document.addEventListener('change',e=>{const el=e.target,d=el.dataset;
 $('q').addEventListener('input',hist);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('dlg'))$('dlg').close();if(!b)return;const d=b.dataset;
   const sure=k=>{if(arm===k){arm=null;return true}arm=k;render();setTimeout(()=>{if(arm===k){arm=null;render()}},4000)};
-  if(d.lang){setLang(d.lang,1);sync(ready?L('บันทึกอัตโนมัติ','Saves automatically'):L('กำลังโหลดข้อมูล','Loading data'));render()}
+  if(d.lang){setLang(d.lang,1);if(useGH)connBtn();sync(ready&&useGH?(token?L('ข้อมูลกลาง พร้อมแก้ไข','Shared data, ready to edit'):L('ข้อมูลกลาง ดูอย่างเดียว','Shared data, view only')):ready?L('บันทึกอัตโนมัติ','Saves automatically'):L('กำลังโหลดข้อมูล','Loading data'));render()}
   else if(d.scn)commit(`${L('เป้าเติบโต','Growth target')} ${SC[calc().s]} → ${SC[d.scn]}`,[['cfg','scn',d.scn]]);
   else if(d.mon){mon=+d.mon;render()}
   else if(d.z){zoom=+d.z;document.querySelectorAll('[data-z]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}
@@ -379,7 +446,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.ta
   else if(d.del){if(sure('d'+d.del))commit(L('ลบรุ่น ','Deleted model ')+calc().P.find(p=>p.id===d.del).name,[['cfg',`p.${d.del}.del`,true]])}
   else if(d.rev){const x=log.find(l=>l.id===d.rev);if(x)inv(x,L('ย้อนกลับ: ','Reverted: ')+x.t)}
   else if(d.res){const v=vers.find(v=>v.id===d.res);if(v)restore(v.snap,L('เรียกคืนเวอร์ชัน ','Restored version ')+v.name)}
-  else if(d.vdel){if(sure('v'+d.vdel)){if(db)db.doc('versions/'+d.vdel).delete().catch(()=>toast(L('ลบไม่สำเร็จ','Could not delete')));else{vers=vers.filter(v=>v.id!==d.vdel);saveLocal()}render()}}
+  else if(d.vdel){if(sure('v'+d.vdel)){if(useGH)ghVers(x=>x.filter(v=>v.id!==d.vdel),L('ลบเวอร์ชันแล้ว','Version deleted'));else if(db)db.doc('versions/'+d.vdel).delete().catch(()=>toast(L('ลบไม่สำเร็จ','Could not delete')));else{vers=vers.filter(v=>v.id!==d.vdel);saveLocal()}render()}}
 });
 $('undo').onclick=undo;$('redo').onclick=redo;
 $('addP').onclick=()=>{const id='x'+uid();commit(L('เพิ่มรุ่นใหม่','Added a model'),[['cfg',`p.${id}.name`,L('รุ่นใหม่','New model')]]);const i=$(`i-cfg-p.${id}.name`);i?.focus();i?.select()};
@@ -387,7 +454,8 @@ $('doPc').onclick=()=>{const v=parseFloat($('pc').value);if(!Number.isFinite(v)|
   commit(`${L('ปรับเป้า','Adjusted target')} ${id?ps[0].name:L('ทุกรุ่น','All models')} ${v>0?'+':''}${v}% (${SC[S.s]})`,ps.flatMap(p=>p.q.map((q,m)=>[S.s,p.id+'.'+m,Math.round(q*(1+v/100))])));$('pc').value=''};
 $('toPdf').onclick=()=>{const S=calc(),id=$('sp').value,ps=S.P.filter(p=>!id||p.id===id);commit(`${L('คืนเป้าตามไฟล์แผน','Reset to plan file')} ${id?ps[0].name:L('ทุกรุ่น','All models')} (${SC[S.s]})`,ps.flatMap(p=>R.map(m=>[S.s,p.id+'.'+m,null])))};
 $('saveV').onclick=()=>{if(!ready)return;const v={id:uid(),at:Date.now(),name:$('vn').value.trim()||L('เวอร์ชัน ','Version ')+when(Date.now()),snap:snap()};
-  if(db)db.doc('versions/'+v.id).set({at:v.at,name:v.name,snap:JSON.stringify(v.snap)}).then(()=>{$('vn').value='';toast(L('บันทึกเวอร์ชันแล้ว','Version saved'))},()=>toast(L('บันทึกเวอร์ชันไม่สำเร็จ','Version not saved')));
+  if(useGH)ghVers(x=>[v,...x.filter(y=>y.id!==v.id)],L('บันทึกเวอร์ชันแล้ว','Version saved'),()=>$('vn').value='');
+  else if(db)db.doc('versions/'+v.id).set({at:v.at,name:v.name,snap:JSON.stringify(v.snap)}).then(()=>{$('vn').value='';toast(L('บันทึกเวอร์ชันแล้ว','Version saved'))},()=>toast(L('บันทึกเวอร์ชันไม่สำเร็จ','Version not saved')));
   else{vers=[v,...vers];if(saveLocal()){$('vn').value='';toast(L('บันทึกเวอร์ชันแล้ว','Version saved'))}else{vers.shift();toast(L('บันทึกเวอร์ชันไม่สำเร็จ','Version not saved'))}render()}};
 document.addEventListener('keydown',e=>{const d=e.target.dataset||{};
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.nodeName)){e.preventDefault();e.shiftKey?redo():undo()}
@@ -411,7 +479,8 @@ let pref;try{pref=localStorage.getItem('river-lang')}catch{}
 setLang(location.hash==='#en'?'en':location.hash==='#th'?'th':pref==='en'?'en':'th');
 if(lang==='en')sync('Loading data');
 render();
-if(!window.claude?.use)local(L('บันทึกอัตโนมัติในเบราว์เซอร์นี้','Saves automatically in this browser'));
+if(useGH)ghStart();
+else if(!window.claude?.use)local(L('บันทึกอัตโนมัติในเบราว์เซอร์นี้','Saves automatically in this browser'));
 else{
   window.claude.use('downloads').then(x=>dl=x);
   window.claude.use('db').then(x=>{if(!x){sync(L('เชื่อมต่อที่เก็บข้อมูลไม่ได้ แก้ไขไม่ได้ในขณะนี้','Storage unavailable, editing is off'),1);return}
